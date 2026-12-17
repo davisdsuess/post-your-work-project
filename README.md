@@ -39,6 +39,25 @@ At the end you can restart with `yes`.
 - `FileNotFoundError`: the CSV for the chosen city is missing from the project folder.
 - `ModuleNotFoundError: No module named 'pandas'`: install the requirements first.
 
+## Files
+
+| File | Purpose |
+|---|---|
+| `bikeshare.py` | interactive analysis script |
+| `README.md` | this documentation |
+| `.gitignore` | keeps the `*.csv` data files out of version control |
+
+## Example output
+
+```
+Calculating The Most Popular Stations and Trip...
+
+Most commonly used start station: Pershing Square North
+Most commonly used end station: Pershing Square North
+Most frequent trip: Pershing Square North to W 33 St & 7 Ave
+```
+(New York City, March, all days)
+
 ## Contribution guidelines
 
 Issues and pull requests are welcome. Please create a feature branch, keep commits small and use descriptive commit messages (for example `docs: …`, `refactor: …`).
