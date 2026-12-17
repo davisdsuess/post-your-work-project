@@ -1,27 +1,54 @@
->**Note**: Please **fork** this Udacity repository so you have a **remote** repository in **your** GitHub account. Then you can clone the remote repository to your local machine. Later, as a part of the project, you will push your changes to the remote repository in your GitHub account.
+# US Bikeshare Data Explorer
 
-
-# Project Title
-
-Describe what your project is about and what it does
+An interactive command-line tool that explores bike share trip data from three US cities (Chicago, New York City and Washington). You pick a city and, optionally, a month and a weekday, and the script prints descriptive statistics about when people ride, where they ride, how long they ride and who the riders are.
 
 ## Information about how to use your project
 
-This could include:
+### Requirements
+- Python 3.8 or newer
+- [pandas](https://pandas.pydata.org/) and [NumPy](https://numpy.org/)
 
-- Step-by-step instructions for installing or setting up your project.
-- Any software dependencies that need to be installed.
-- Instructions and examples for how to use your project, including any helpful code snippets.
-- Common issues and troubleshooting tips
+```bash
+pip install pandas numpy
+```
+
+### Data
+The city data files (`chicago.csv`, `new_york_city.csv`, `washington.csv`) are **not** part of this repository: they are large and listed in `.gitignore`. Put the files you have next to `bikeshare.py`. Each file has one row per trip with the columns `Start Time`, `End Time`, `Trip Duration`, `Start Station`, `End Station` and `User Type`. Chicago and New York City also have `Gender` and `Birth Year`.
+
+### Run
+```bash
+python bikeshare.py
+```
+
+The script asks three questions:
+
+1. **City**: `chicago`, `new york city` or `washington`
+2. **Month**: `all` or `january` … `june`
+3. **Day**: `all` or `monday` … `sunday`
+
+Invalid answers are asked again. Afterwards it prints:
+
+- most common month, weekday and start hour
+- most common start station, end station and start → end trip
+- total and mean trip duration
+- counts by user type and gender, and the earliest, most recent and most common birth year
+
+At the end you can restart with `yes`.
+
+### Troubleshooting
+- `FileNotFoundError`: the CSV for the chosen city is missing from the project folder.
+- `ModuleNotFoundError: No module named 'pandas'`: install the requirements first.
 
 ## Contribution guidelines
 
-If you welcome contributions, provide guidelines on how others can contribute to your project.
+Issues and pull requests are welcome. Please create a feature branch, keep commits small and use descriptive commit messages (for example `docs: …`, `refactor: …`).
 
 ## Credits
 
-It's important to give proper credit. Add links to any repo that inspired you or blogposts you consulted.
+- Project idea and starter code: [Udacity](https://www.udacity.com/) *Introduction to Version Control*
+- Data provided by [Motivate International, Inc.](https://www.motivateco.com/)
+- [pandas documentation](https://pandas.pydata.org/docs/)
 
 ## Date created
 
-Include the date you created this project and README file.
+Project created on 17 December 2026. This README was created on 17 December 2026.
