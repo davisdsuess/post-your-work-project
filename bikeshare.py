@@ -9,6 +9,15 @@ CITY_DATA = { 'chicago': 'chicago.csv',
 MONTHS = ['january', 'february', 'march', 'april', 'may', 'june']
 DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
 
+def ask_choice(prompt, options, label):
+    """Asks until the answer (case-insensitive) is one of options and returns it in lower case."""
+    while True:
+        answer = input(prompt).lower().strip()
+        if answer in options:
+            return answer
+        print('Sorry, that is not a valid {}.'.format(label))
+
+
 def get_filters():
     """
     Asks user to specify a city, month, and day to analyze.
@@ -20,25 +29,13 @@ def get_filters():
     """
     print('Hello! Let\'s explore some US bikeshare data!')
     # get user input for city (chicago, new york city, washington). HINT: Use a while loop to handle invalid inputs
-    city = ''
-    while city not in ['chicago', 'new york city', 'washington']:
-        city = input('Which city? chicago, new york city or washington: ').lower().strip()
-        if city not in ['chicago', 'new york city', 'washington']:
-            print('Sorry, that is not a valid city.')
+    city = ask_choice('Which city? chicago, new york city or washington: ', CITY_DATA, 'city')
 
     # get user input for month (all, january, february, ... , june)
-    month = ''
-    while month not in ['all'] + MONTHS:
-        month = input('Which month? all, january, february, march, april, may or june: ').lower().strip()
-        if month not in ['all'] + MONTHS:
-            print('Sorry, that is not a valid month.')
+    month = ask_choice('Which month? all, january, february, march, april, may or june: ', ['all'] + MONTHS, 'month')
 
     # get user input for day of week (all, monday, tuesday, ... sunday)
-    day = ''
-    while day not in ['all'] + DAYS:
-        day = input('Which day? all, monday, tuesday, ... sunday: ').lower().strip()
-        if day not in ['all'] + DAYS:
-            print('Sorry, that is not a valid day.')
+    day = ask_choice('Which day? all, monday, tuesday, ... sunday: ', ['all'] + DAYS, 'day')
 
     print('-'*40)
     return city, month, day
