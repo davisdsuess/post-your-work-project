@@ -82,8 +82,7 @@ def time_stats(df):
     print('Most common day of week:', popular_day)
 
     # display the most common start hour
-    df['hour'] = df['Start Time'].dt.hour
-    popular_hour = df['hour'].mode()[0]
+    popular_hour = df['Start Time'].dt.hour.mode()[0]
     print('Most common start hour:', popular_hour)
 
     print("\nThis took %s seconds." % (time.time() - start_time))
@@ -105,9 +104,8 @@ def station_stats(df):
     print('Most commonly used end station:', popular_end)
 
     # display most frequent combination of start station and end station trip
-    df['trip'] = df['Start Station'] + ' to ' + df['End Station']
-    popular_trip = df['trip'].mode()[0]
-    print('Most frequent trip:', popular_trip)
+    start, end = df.groupby(['Start Station', 'End Station']).size().idxmax()
+    print('Most frequent trip:', start, 'to', end)
 
     print("\nThis took %s seconds." % (time.time() - start_time))
     print('-'*40)
