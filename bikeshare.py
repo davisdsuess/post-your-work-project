@@ -1,3 +1,15 @@
+"""
+US Bikeshare Data Explorer.
+
+Interactive script that loads bike share trip data for Chicago, New York City
+or Washington, filters it by month and weekday and prints descriptive
+statistics about travel times, stations, trip durations and users.
+
+Usage:
+    python bikeshare.py
+
+The city CSV files must be in the same folder as this script.
+"""
 import time
 import pandas as pd
 import numpy as np
