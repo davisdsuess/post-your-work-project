@@ -6,6 +6,9 @@ CITY_DATA = { 'chicago': 'chicago.csv',
               'new york city': 'new_york_city.csv',
               'washington': 'washington.csv' }
 
+MONTHS = ['january', 'february', 'march', 'april', 'may', 'june']
+DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
+
 def get_filters():
     """
     Asks user to specify a city, month, and day to analyze.
@@ -25,16 +28,16 @@ def get_filters():
 
     # get user input for month (all, january, february, ... , june)
     month = ''
-    while month not in ['all', 'january', 'february', 'march', 'april', 'may', 'june']:
+    while month not in ['all'] + MONTHS:
         month = input('Which month? all, january, february, march, april, may or june: ').lower().strip()
-        if month not in ['all', 'january', 'february', 'march', 'april', 'may', 'june']:
+        if month not in ['all'] + MONTHS:
             print('Sorry, that is not a valid month.')
 
     # get user input for day of week (all, monday, tuesday, ... sunday)
     day = ''
-    while day not in ['all', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']:
+    while day not in ['all'] + DAYS:
         day = input('Which day? all, monday, tuesday, ... sunday: ').lower().strip()
-        if day not in ['all', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']:
+        if day not in ['all'] + DAYS:
             print('Sorry, that is not a valid day.')
 
     print('-'*40)
@@ -59,9 +62,7 @@ def load_data(city, month, day):
     df['day_of_week'] = df['Start Time'].dt.day_name()
 
     if month != 'all':
-        months = ['january', 'february', 'march', 'april', 'may', 'june']
-        month = months.index(month) + 1
-        df = df[df['month'] == month]
+        df = df[df['month'] == MONTHS.index(month) + 1]
 
     if day != 'all':
         df = df[df['day_of_week'] == day.title()]
@@ -76,9 +77,8 @@ def time_stats(df):
     start_time = time.time()
 
     # display the most common month
-    months = ['january', 'february', 'march', 'april', 'may', 'june']
     popular_month = df['month'].mode()[0]
-    print('Most common month:', months[popular_month - 1].title())
+    print('Most common month:', MONTHS[popular_month - 1].title())
 
     # display the most common day of week
     popular_day = df['day_of_week'].mode()[0]
